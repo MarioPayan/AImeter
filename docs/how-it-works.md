@@ -22,11 +22,10 @@ that does not match it.
 Anywhere else — BSD, anything without a prebuilt binary:
 
 ```bash
-cargo install aimeter
+cargo install --git https://github.com/MarioPayan/AImeter
 ```
 
-That is the released version. `cargo install --git https://github.com/MarioPayan/AImeter`
-builds whatever is on `main` instead.
+That builds whatever is on `main`; the crate is not on crates.io.
 
 Then point a statusline script at it. `exec` matters: it passes stdin through, and that
 payload is where the model, the reasoning effort and the context window come from.
@@ -82,7 +81,7 @@ of this is concerned; use `install.sh` there.
 
 | Source | Gives | Needs |
 |---|---|---|
-| the statusline payload on stdin | model, reasoning effort, context window, `S` and `W` | nothing |
+| the statusline payload on stdin | model, reasoning effort, context window, `W` | nothing |
 | `GET /api/oauth/usage` | every window, including the model-scoped one | your OAuth token |
 | `~/.claude.json` → `cachedUsageUtilization` | the same object, as of whenever Claude Code last refreshed it — older versions only; 2.1.316 no longer writes it | nothing |
 
@@ -141,7 +140,7 @@ slot is not used — `primary` has been observed holding the weekly window with
 > the one your editor is using. Only the `limits[]` array from the response is written to
 > disk; the response also carries a `spend` object, which is dropped.
 >
-> **`AIMETER_NO_FETCH=1` turns it off entirely.** stdin still covers `S` and `W`. The
+> **`AIMETER_NO_FETCH=1` turns it off entirely.** stdin still covers `W`. The
 > model-scoped limit then depends on Claude Code's cache, which recent versions (2.1.316
 > on) no longer write, so with them it is simply not shown. A long `AIMETER_REFRESH_SECS` is *not* an off switch — with nothing cached,
 > the first run fetches regardless.
@@ -184,7 +183,7 @@ it — the segment is then byte-for-byte what it is without Codex. A reading tha
 but whose window is still open stays, grey, and earns the `?`.
 
 **Vouch for a number it did not get.** Staleness is tracked per limit, not per segment.
-stdin covers `S` and `W` and nothing else, so when a fresh payload arrives beside a
+stdin covers `W` and nothing else, so when a fresh payload arrives beside a
 six-hour-old cache, the model-scoped number stays grey and keeps the `?`.
 
 **Invent a severity.** Wherever the response carries a `severity` field it is used as
@@ -203,14 +202,14 @@ prints. stdin is read only when it is a pipe, and with a deadline, so running
 
 ## Labels
 
-`S` is the 5-hour session window, `W` the 7-day window across all models, and `@` plus a
-model's initial is the 7-day window scoped to that model. The `@` is what distinguishes
-the scoped window — not the letter — so a Sonnet-scoped `@S` can never be read as the
-session's `S`.
+`W` is the 7-day window across all models, and `@` plus a model's initial is the 7-day
+window scoped to that model. Claude no longer has a 5-hour session window; if the API
+ever reports one again it prints as `S`. The `@` is what distinguishes the scoped window
+— not the letter — so a Sonnet-scoped `@S` can never be read as a session `S`.
 
 `cx` opens the Codex group, and everything after it is Codex's: `cx S/12% ↺2h04  W/33% ↺6d`.
-The letters keep their meaning — five hours, seven days — and the tag says whose they
-are. It is grey for the same reason the slash is: whose window it is is not a severity.
+Codex still has a 5-hour window, which prints as `S`; `W` is its 7-day one, and the tag
+says whose they are. It is grey for the same reason the slash is: whose window it is is not a severity.
 
 Reasoning effort is one letter: `L` `M` `H` `X`, and `MAX` spelled out because `medium`
 already took `M`. A level it does not recognise prints nothing; a wrong letter is worse
@@ -242,7 +241,7 @@ Whether `◈ ↺ ▁` render at all is a property of the viewer's font, and noth
 far side of a pipe can ask a font what it covers — the cursor-probing trick needs to own
 the terminal, which a statusline child must never do to the console it serves. What *is*
 detectable is a non-UTF-8 locale, where the glyphs are guaranteed to mangle: there the
-segment switches to ASCII by itself (`* Opus 5.X . 37% | S/4% ~2h11 ... ^`), and
+segment switches to ASCII by itself (`* Opus 5.X . 37% | W/41% ~3d ... ^`), and
 `AIMETER_ASCII=1` forces the same for UTF-8 terminals whose font lies.
 
 `aimeter line --bar` adds a fill block beside each percentage. Off by default: the digits

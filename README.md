@@ -7,7 +7,7 @@ it. One binary, ~2 ms, no daemon.
 
 ## What you are looking at
 
-![The segment annotated: model, reasoning effort and context window on the left; the 5-hour, weekly and model-scoped limits with how much is spent and when each resets on the right; and last a cx group carrying Codex's own weekly limit](docs/images/segment.svg)
+![The segment annotated: model, reasoning effort and context window on the left; the weekly and model-scoped limits with how much is spent and when each resets on the right; and last a cx group carrying Codex's own weekly limit](docs/images/segment.svg)
 
 ## Get it
 
@@ -31,7 +31,6 @@ irm https://raw.githubusercontent.com/MarioPayan/AImeter/main/install.ps1 | iex
 > Install AImeter from github.com/MarioPayan/AImeter
 
 Prefer to do it yourself? [Installing by hand](docs/how-it-works.md#installing-by-hand).
-Have Rust? `cargo install aimeter`.
 
 ## Why
 
@@ -39,7 +38,7 @@ Have Rust? `cargo install aimeter`.
 |---|---|
 | **Already on screen** | You never ask. Asking Claude costs a round trip and some context |
 | **Spends nothing** | No model call, no tokens, no context — it reads files and prints a line |
-| **Four ceilings** | Session, week, capped model, context — the limits say when they reset |
+| **Three ceilings** | Week, capped model, context — the limits say when they reset |
 | **Codex too** | Its limits follow behind a `cx` — only if Codex is installed, otherwise nothing changes |
 | **Never lies** | Stale goes grey, a reset window shows `—`, a missing reset stays blank |
 | **Nothing running** | No daemon, no database. ~2 ms per render; `node` costs 60–100 |
@@ -47,7 +46,7 @@ Have Rust? `cargo install aimeter`.
 ## With Codex
 
 ```
-◈ Opus 5·X · 37% │ S/4% ↺2h11  W/41% ↺3d  @F/12% · cx W/33% ↺14h52
+◈ Opus 5·X · 37% │ W/41% ↺3d  @F/12% · cx W/33% ↺14h52
 ```
 
 If [Codex](https://github.com/openai/codex) is on the machine, its ChatGPT-plan limits
