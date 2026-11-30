@@ -25,7 +25,7 @@ which wires `statusLine` straight to the binary instead of writing a wrapper scr
 Pass `--no-wire` (`-NoWire` on Windows) to install the binary alone and print the snippet
 instead. Prebuilt binaries cover Linux (x86_64 and ARM), macOS (both architectures) and
 Windows (x86_64), each verified against a published sha256 before unpacking; anywhere
-else, fall back to `cargo install aimeter`.
+else, fall back to `cargo install --git https://github.com/MarioPayan/AImeter`.
 
 **Tell them this before they run it:** AImeter reads the OAuth token in
 `~/.claude/.credentials.json` to call an endpoint Anthropic does not document. It never
