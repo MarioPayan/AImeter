@@ -886,12 +886,13 @@ mod tests {
     /// are current; this proves they describe a segment the binary really prints.
     /// Without it a generator can drift quietly, which is how `↺15h` was once
     /// drawn for a countdown that always carries its minutes.
-    const README_SEGMENT: &str =
-        "◈ Opus 5·X · 23% │ S/4% ↺2h11  W/77% ↺3d  @F/100% ↺3d · cx W/33% ↺14h52";
+    const README_SEGMENT: &str = "◈ Opus 5·X · 23% │ W/77% ↺3d  @F/100% ↺3d · cx W/33% ↺14h52";
 
     #[test]
     fn the_readme_images_draw_a_segment_this_really_prints() {
-        let snap = parse(FIXTURE, 1000).unwrap();
+        let mut snap = parse(FIXTURE, 1000).unwrap();
+        // Claude no longer reports a 5-hour window, so the images show none.
+        snap.limits.retain(|l| l.label != "S");
         // NOW + 14h52, so the countdown lands on the value the images show.
         let cx = codex(0, "2026-08-10T02:52:00Z");
         let s = session(

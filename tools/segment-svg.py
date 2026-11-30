@@ -31,7 +31,6 @@ out = []
 TOKENS = [
     ("◈", TAG), (" ", DIM), ("Opus 5", MODEL), ("·X", DIM), (" · ", DIM),
     ("23%", OK), (" │ ", DIM),
-    ("S", OK), ("/", DIM), ("4%", OK), (" ", DIM), ("↺2h11", DIM), ("  ", DIM),
     ("W", WARN), ("/", DIM), ("77%", WARN), (" ", DIM), ("↺3d", DIM), ("  ", DIM),
     ("@F", CRIT), ("/", DIM), ("100%", CRIT), (" ", DIM), ("↺3d", DIM),
     # Codex, on a machine that has it. Drawn because the segment can print it,
@@ -107,18 +106,16 @@ callout(mid(5), 0, 98, BASE - 26)                       # context window
 label(mid(5), 90, "context window", 12)
 callout(mid(3), 0, 130, BASE - 26)                      # effort
 label(mid(3), 122, "effort", 12)
+callout(mid(11), 0, 130, BASE - 26)                     # ↺3d
+label(mid(11), 122, "resets in", 12)
 
 # ── callouts below ───────────────────────────────────────────────────────────
-callout(span(7, 9), 0, BASE + 10, 206)                  # S/4%
-label(span(7, 9), 222, "session · 5h", 12)
-callout(mid(13), 0, BASE + 10, 206)                     # W
-label(mid(13), 222, "this week", 12)
-callout(mid(11), 0, BASE + 10, 244)                     # ↺2h11
-label(mid(11), 260, "resets in", 12)
-callout(span(19, 21), 0, BASE + 10, 244)                # @F/100%
-label(span(19, 21), 260, "this week, one model", 12)
-callout(span(24, 29), 0, BASE + 10, 206)                # · cx W/33% ↺14h52
-label(span(24, 29), 222, "codex, if installed", 12)
+callout(span(7, 9), 0, BASE + 10, 206)                  # W/77%
+label(span(7, 9), 222, "this week", 12)
+callout(span(13, 15), 0, BASE + 10, 244)                # @F/100%
+label(span(13, 15), 260, "this week, one model", 12)
+callout(span(18, 23), 0, BASE + 10, 206)                # · cx W/33% ↺14h52
+label(span(18, 23), 222, "codex, if installed", 12)
 
 # ── the strip: colour, effort, and the rest, side by side ────────────────────
 STRIP = 300
@@ -156,7 +153,7 @@ for i, (glyph, meaning) in enumerate(
 svg = (
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
     f'role="img" aria-label="The AImeter statusline segment, annotated: the model, its '
-    f'reasoning effort and how full the context window is, then the 5-hour, weekly and '
+    f'reasoning effort and how full the context window is, then the weekly and '
     f'model-scoped limits with how much is spent and when each resets, and last a cx '
     f'group carrying the same for Codex on a machine that has it.">'
     + "".join(out) + "</svg>\n"
